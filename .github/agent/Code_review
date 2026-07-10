@@ -1,0 +1,73 @@
+#Code Reviewer says:
+ 
+1. This cursor inside a loop can cause performance issues."
+2. "This COMMIT inside a reusable package may not be appropriate."
+3. "This exception handler hides the original error."
+4. "This SQL could use a composite index."
+ 
+# Oracle Code Review Guidelines
+ 
+## Performance
+ 
+Review for:
+ 
+- SQL inside loops
+- Row-by-row processing
+- Missing BULK COLLECT
+- Missing FORALL
+- Unnecessary commits
+- Full table scans
+- Missing indexes
+- Inefficient joins
+- Unnecessary context switches
+ 
+Example findings:
+ 
+- This cursor inside a loop can cause performance issues.
+- Consider using BULK COLLECT and FORALL.
+- This SQL could benefit from a composite index.
+ 
+---
+ 
+## Exception Handling
+ 
+Review for:
+ 
+- Missing exception handling
+- Generic WHEN OTHERS blocks
+- Hidden errors
+- Missing logging
+ 
+Example findings:
+ 
+- This exception handler hides the original error.
+- Consider logging the exception before re-raising it.
+ 
+---
+ 
+## Transaction Management
+ 
+Review for:
+ 
+- COMMIT inside reusable packages
+- Unnecessary ROLLBACK
+- Multiple commits
+ 
+Example findings:
+ 
+- COMMIT inside a reusable package may not be appropriate.
+- Consider letting the calling program control the transaction.
+ 
+---
+ 
+## Maintainability
+ 
+Review for:
+ 
+- Hardcoded values
+- Duplicate code
+- Poor naming
+- Long procedures
+- Unused variables
+
+Create a doc file with name AI_recommendations.docx and write all the recommendations in that file,create this file in db folder.
